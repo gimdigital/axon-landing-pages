@@ -1,6 +1,15 @@
 (() => {
   const config = window.AXON_CONFIG || {};
   const product = document.body.dataset.product;
+  const siteScript = document.querySelector('script[src*="site.js"]');
+  const siteBasePath = siteScript
+    ? new URL(".", new URL(siteScript.getAttribute("src"), window.location.href)).pathname.replace(/assets\/$/, "")
+    : "/";
+  const sitePath = (path) => `${siteBasePath}${String(path).replace(/^\/+/, "")}`;
+
+  document.querySelectorAll('a[href^="/biopsia/"], a[href^="/marcadores/"], a[href="/obrigado"]').forEach((link) => {
+    link.href = sitePath(link.getAttribute("href"));
+  });
   const menuToggle = document.querySelector(".menu-toggle");
   const pageNavigation = document.querySelector(".page-navigation");
   if (menuToggle && pageNavigation) {
@@ -83,13 +92,13 @@
   if (thankyou) {
     const key = new URLSearchParams(window.location.search).get("produto");
     const previous = sessionStorage.getItem("axon_quote_confirmed");
-    const destinations = { magnum: "/biopsia/magnum/", enspire: "/biopsia/vacuo/", encor: "/biopsia/vacuo/", ultraclip: "/marcadores/mama/" };
+    const destinations = { magnum: "biopsia/magnum/", enspire: "biopsia/vacuo/", encor: "biopsia/vacuo/", ultraclip: "marcadores/mama/" };
     if (!key || key !== previous || !destinations[key]) {
-      window.location.replace(destinations[key] || "/biopsia/magnum/");
+      window.location.replace(sitePath(destinations[key] || "biopsia/magnum/"));
       return;
     }
     sessionStorage.removeItem("axon_quote_confirmed");
-    document.querySelector("[data-return-product]").href = destinations[key];
+    document.querySelector("[data-return-product]").href = sitePath(destinations[key]);
     const label = { magnum: "Magnum BD", enspire: "EnCor Enspire", encor: "EnCor Enspire", ultraclip: "UltraClip BD" }[key];
     document.querySelector("[data-thankyou-product]").textContent = label;
     const waLink = document.querySelector("[data-thankyou-whatsapp]");
@@ -153,7 +162,7 @@
       const redirectToThankyou = () => {
         if (redirected) return;
         redirected = true;
-        window.location.assign(`/obrigado?produto=${encodeURIComponent(trackingProduct)}`);
+        window.location.assign(`${sitePath("obrigado/")}?produto=${encodeURIComponent(trackingProduct)}`);
       };
       const leadEvent = {
         event: "lead_form",
