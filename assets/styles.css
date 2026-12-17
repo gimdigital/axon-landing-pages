@@ -854,7 +854,7 @@ body[data-product="encor"] .commercial-section .button-light:hover {
 }
 .line-card.is-current .line-card-media {background:#f7f6f2}
 .mini-label {
-  font:700 14px var(--display);
+  font:700 16px var(--display);
   color:var(--graphite)
 }
 .line-card p {
