@@ -1581,3 +1581,15 @@ h1 {
 }
 .about-section .section-wrap .line-card.is-current .line-card-media {background:#f7f6f2}
 
+
+
+/* Ajustes do HTML editado para a LP EnCor Enspire. */
+body[data-product="encor"] .trust-check {font-size:20px}
+body[data-product="encor"] .proof-strip b {font-size:clamp(22px,2.25vw,32px)}
+body[data-product="encor"] .info-card h3 {font-size:20px}
+body[data-product="encor"] .info-card p {font-size:18px}
+body[data-product="encor"] .registration,
+body[data-product="encor"] .registration * {color:#000}
+body[data-product="encor"] .commercial-section .section-heading-light>div>p {max-width:603px}
+body[data-product="encor"] .commercial-section .step-card h3 {font-size:20px}
+body[data-product="encor"] .commercial-section .commercial-bottom p {max-width:514px}
