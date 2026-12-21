@@ -341,10 +341,12 @@ dialog p { margin-block: 14px 20px; }
   --distributor-overlay: linear-gradient(90deg, var(--dark) 3.827%, transparent);
   background: var(--distributor-overlay), var(--distributor-image) center / cover no-repeat;
 }
-[data-product="magnum"] .distributor {
-  --distributor-image: url("brand/magnum-distributor.svg");
+[data-product="magnum"] .distributor,
+[data-product="ultraclip"] .distributor {
   --distributor-overlay: linear-gradient(90deg, var(--dark) 3.827%, #28323399 52%, #2832331a);
 }
+[data-product="magnum"] .distributor { --distributor-image: url("brand/magnum-distributor.svg"); }
+[data-product="ultraclip"] .distributor { --distributor-image: url("brand/ultraclip-distributor.svg"); }
 .distributor .section-intro { max-width: 760px; }
 .products { margin-top: 98px; }
 .product-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #e6ddd5; border-radius: 12px; background: var(--card); color: #151515; text-decoration: none; }
@@ -511,7 +513,8 @@ dialog p { margin-block: 14px 20px; }
   .quote-note { margin-top: 24px; }
   .quote-mark { top: 4px; left: -70px; width: 540px; }
   .distributor { --distributor-overlay: linear-gradient(90deg, #283233 3%, #28323365); background-position: 62% center; }
-  [data-product="magnum"] .distributor { --distributor-overlay: linear-gradient(90deg, #283233e6, #28323380); }
+  [data-product="magnum"] .distributor,
+  [data-product="ultraclip"] .distributor { --distributor-overlay: linear-gradient(90deg, #283233e6, #28323380); }
   .products { margin-top: 30px; }
   .product-media { aspect-ratio: 2 / 1; }
   .product-copy { min-height: 0; }
