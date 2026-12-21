@@ -115,6 +115,32 @@
   const url = new URL(window.location.href);
   form.elements.landingPage.value = `${url.origin}${url.pathname}`;
 
+  const whatsappQuote = form.hasAttribute("data-whatsapp-quote");
+  const showWhatsAppQuote = () => {
+    const fields = new FormData(form);
+    const message = [
+      `Olá! Gostaria de solicitar uma cotação do ${fields.get("product")}.`,
+      "",
+      ...[
+        ["Nome", "name"],
+        ["E-mail profissional", "email"],
+        ["WhatsApp com DDD", "phone"],
+        ["Hospital ou clínica", "institution"],
+        ["Cargo", "role"],
+        ["Estado", "state"],
+        ["Quantidade de agulhas por mês", "monthlyNeedles"],
+        ["CNPJ da instituição", "cnpj"]
+      ].flatMap(([label, name]) => {
+        const value = fields.get(name)?.trim();
+        return value ? [`${label}: ${value}`] : [];
+      })
+    ].join("\n");
+    const destination = new URL(`https://wa.me/${whatsappNumber.length >= 10 ? whatsappNumber : "556121948553"}`);
+    destination.searchParams.set("text", message);
+    window.location.assign(destination.href);
+  };
+
+  if (whatsappQuote && ready(config.leadEndpoint)) status.textContent = "";
   phone.addEventListener("input", () => phone.setCustomValidity(""));
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -123,6 +149,10 @@
     if (!form.reportValidity()) return;
 
     if (!ready(config.leadEndpoint)) {
+      if (whatsappQuote) {
+        showWhatsAppQuote();
+        return;
+      }
       status.textContent = "A cotação online ficará disponível após a Axon configurar o canal seguro de recebimento de leads.";
       return;
     }
