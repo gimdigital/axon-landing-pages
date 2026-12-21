@@ -290,7 +290,7 @@ button { cursor: pointer; }
 
 .conditions {
   padding-block: 83px 73px;
-  background: linear-gradient(#30393a80, #30393a80), url("brand/product-conditions.svg") center / 100% 158% no-repeat;
+  background: linear-gradient(#30393a80, #30393a80), url("brand/product-conditions.svg") center / cover no-repeat;
 }
 .conditions .section-intro { max-width: 610px; }
 .steps, .products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -495,7 +495,6 @@ dialog p { margin-block: 14px 20px; }
   .identification { margin-top: 35px; }
   .identification dl { grid-template-columns: 1fr 1fr; }
   .identification dl > div:first-child { grid-column: 1 / -1; }
-  .conditions { background-size: cover; }
   .steps, .products { grid-template-columns: 1fr; }
   .steps { margin-top: 26px; }
   .steps li { min-height: 0; }
